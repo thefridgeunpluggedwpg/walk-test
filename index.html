@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1c2a1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Walk Test</title>
+<style>
+html,body{margin:0;height:100%;background:#9fc0e0;overflow:hidden;overscroll-behavior:none;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1c2a1c;color:#fff;z-index:9;transition:opacity .4s}
+#load b{font-size:22px;letter-spacing:.5px}#bar{width:220px;height:8px;background:#ffffff30;border-radius:6px;margin-top:16px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#8fd46a}
+#msg{margin-top:12px;font-size:14px;opacity:.8;text-align:center;padding:0 24px}
+#stick{position:fixed;left:calc(22px + env(safe-area-inset-left));bottom:calc(34px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:#ffffff26;border:2px solid #ffffff66;touch-action:none;display:none;z-index:5}
+#knob{position:absolute;left:40px;top:40px;width:52px;height:52px;border-radius:50%;background:#ffffffb0;box-shadow:0 2px 8px #0005;pointer-events:none}
+body.touch #stick{display:block}
+#hud{position:fixed;left:10px;top:calc(8px + env(safe-area-inset-top));color:#fff;text-shadow:0 1px 3px #000a;font-size:13px;z-index:5;pointer-events:none}
+#hint{position:fixed;left:50%;top:14%;transform:translateX(-50%);color:#fff;background:#0007;padding:8px 14px;border-radius:20px;font-size:14px;z-index:5;pointer-events:none;transition:opacity .6s;text-align:center}
+#credit{position:fixed;right:8px;bottom:calc(4px + env(safe-area-inset-bottom));color:#fff;text-shadow:0 1px 2px #000a;font-size:10px;z-index:5;pointer-events:none;text-align:right}
+#reset{position:fixed;right:10px;top:calc(8px + env(safe-area-inset-top));z-index:6;background:#0006;color:#fff;border:1px solid #fff6;border-radius:18px;padding:8px 14px;font-size:13px;touch-action:manipulation}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<div id="load"><b>Walk Test</b><div id="bar"><i></i></div><div id="msg">Loading map…</div></div>
+<div id="hud">Walk Test <span id="ver"></span></div>
+<button id="reset" type="button">Reset</button>
+<div id="hint"></div>
+<div id="stick"><div id="knob"></div></div>
+<div id="credit">Map data © OpenStreetMap contributors (ODbL) · textures Poly Haven (CC0)</div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="app.js"></script>
+</body></html>
